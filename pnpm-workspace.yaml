@@ -1,3 +1,14 @@
-# Anchor verum.sh as its own pnpm workspace root.
-# Prevents the parent ~/.remote/pnpm-workspace.yaml from absorbing this repo.
+# Anchor appmaestro.ai as its own pnpm workspace root.
 packages: []
+
+# Pin transitive deps to the versions apps/web's monorepo uses successfully —
+# avoids the GAE buildpack's minimum-release-age check that blocks fresh
+# transitive deps.
+overrides:
+  baseline-browser-mapping: '2.10.0'
+  caniuse-lite: '1.0.30001774'
+  enhanced-resolve: '5.18.3'
+
+# Landing site does NOT use next/image. Skip sharp entirely.
+ignoredOptionalDependencies:
+  - sharp
